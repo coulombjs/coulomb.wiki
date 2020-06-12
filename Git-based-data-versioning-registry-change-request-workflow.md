@@ -8,7 +8,9 @@ A commit could contain changes to multiple items, which many existing registry c
 
 ## Potential issues
 
-* If history is rewritten, commit hashes would likely change, in which case review links break. As one workaround, there could be an intermediate step during history update: keep track of commits referenced by reviews, and update each review to point to new hash for commit under review.
+* Ideally, since reviews link to _commits_, registry information including reviews should be kept in a separate repository from the data.
+
+* If data repository’s history is rewritten, commit hashes would likely change, in which case registry’s review links would break. As one workaround, there could be an intermediate step during history update: keep track of commits referenced by reviews, and update each review to point to new hash for commit under review.
 
 [0] Ideally, like with Git PRs, it could be a range of commits, but for simplicity it could start with a commit.
 
