@@ -8,9 +8,15 @@ A commit could contain changes to multiple items, which many existing registry c
 
 ## Potential issues
 
-* Ideally, since reviews link to _commits_, registry information including reviews should be kept in a separate repository from the data.
+* Ideally, since reviews link to commits, registry information including reviews should be decoupled from the data (kept in a separate repository).
 
-* If data repository’s history is rewritten, commit hashes would likely change, in which case registry’s review links would break. As one workaround, there could be an intermediate step during history update: keep track of commits referenced by reviews, and update each review to point to new hash for commit under review.
+  This would simplify maintenance, e.g. if registry repository needs to be changed in a substantial way (possibly altering Git commit hashes) data repository and its history would stay the same.
+
+  Naturally, this would mean that any changes recorded during review workflow cannot themselves be subject to review workflow, which is a welcome constraint.
+
+* If data repository’s history is rewritten, commit hashes would likely change, in which case registry’s review links would break.
+
+  As one workaround, there could be an intermediate step during history update: keep track of commits referenced by reviews, and update each review to point to new hash for commit under review.
 
 [0] Ideally, like with Git PRs, it could be a range of commits, but for simplicity it could start with a commit.
 
